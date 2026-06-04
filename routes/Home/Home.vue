@@ -10,11 +10,9 @@ import Handshake from "@/assets/svg/handshake.svg";
 import { PAPER_PLANE, tweens } from "@/animations";
 import { onMounted, ref } from "vue";
 import GridItem from "./GridItem.vue";
-import ShipmentMap from "@/components/ShipmentMap.vue";
 import { useShipmentStore } from "@/stores";
 
 const shipmentStore = useShipmentStore();
-const activeTab = ref<"overview" | "map">("overview");
 
 const section2Ref = ref<Nullable<HTMLElement>>(null),
    section3Ref = ref<Nullable<HTMLElement>>(null),
@@ -68,7 +66,7 @@ onMounted(() => {
                means of transport for your products and services. Send anything
                to anywhere, safely and quickly, with us.
             </p>
-            <button type="button" class="Action-Button">Get Started</button>
+            <button type="button" class="Action-Button" @click="$router.push('/track')">Track Shipment</button>
          </div>
          <div class="Paper-Plane-Container">
             <img
@@ -77,53 +75,6 @@ onMounted(() => {
                class="Paper-Plane"
                alt="White paper plane with green-to-brown outline gradient."
             />
-         </div>
-      </section>
-      <section class="Section Section-Map">
-         <div class="MapTabs">
-            <button
-               @click="activeTab = 'overview'"
-               :class="{ Active: activeTab === 'overview' }"
-               class="TabButton"
-            >
-               Overview
-            </button>
-            <button
-               v-if="shipmentStore.currentUserRole === 'Admin'"
-               @click="activeTab = 'map'"
-               :class="{ Active: activeTab === 'map' }"
-               class="TabButton"
-            >
-               Live Shipment Map
-            </button>
-         </div>
-         <div v-if="activeTab === 'map' && shipmentStore.currentUserRole === 'Admin'" class="MapContent">
-            <ShipmentMap />
-         </div>
-         <div v-if="activeTab === 'overview'" class="ShipmentsList">
-            <h2 class="SectionHeading">Active Shipments</h2>
-            <div class="ShipmentCards">
-               <router-link
-                  v-for="shipment in shipmentStore.shipments"
-                  :key="shipment.id"
-                  :to="`/shipment/${shipment.id}`"
-                  class="ShipmentCard"
-                  :class="shipment.status"
-               >
-                  <div class="ShipmentCardHeader">
-                     <span class="ShipmentId">#{{ shipment.id }}</span>
-                     <span class="ShipmentStatus" :class="shipment.status">{{ shipment.status.toUpperCase() }}</span>
-                  </div>
-                  <div class="ShipmentCardBody">
-                     <p><strong>Route:</strong> {{ shipment.origin.name }} → {{ shipment.destination.name }}</p>
-                     <p v-if="shipment.delayHours"><strong>Delay:</strong> {{ shipment.delayHours }}h</p>
-                     <p v-if="shipment.temperature !== undefined"><strong>Temperature:</strong> {{ shipment.temperature }}°C</p>
-                  </div>
-                  <div class="ShipmentCardFooter">
-                     <span>View Details →</span>
-                  </div>
-               </router-link>
-            </div>
          </div>
       </section>
       <section ref="section2Ref" class="Section Section-2">
@@ -530,227 +481,6 @@ onMounted(() => {
       font-size: 15px;
       line-height: 25px;
       width: 90%;
-   }
-}
-
-.Section-Map {
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   padding-top: 0;
-}
-
-.MapTabs {
-   display: flex;
-   gap: 15px;
-   margin-bottom: 30px;
-}
-
-.TabButton {
-   padding: 12px 24px;
-   background: white;
-   border: 2px solid var(--Primary-Blue);
-   border-radius: 8px;
-   font-family: "Product Sans", Verdana, Geneva, Tahoma, sans-serif;
-   font-size: 16px;
-   font-weight: 700;
-   color: var(--Primary-Blue);
-   cursor: pointer;
-   transition-duration: 500ms;
-}
-
-.TabButton:hover {
-   background-color: var(--Primary-Blue);
-   color: white;
-}
-
-.TabButton.Active {
-   background-color: var(--Primary-Blue);
-   color: white;
-}
-
-.MapContent {
-   width: 100%;
-   max-width: 1200px;
-}
-
-.ShipmentsList {
-   width: 100%;
-   max-width: 1200px;
-}
-
-.SectionHeading {
-   font-family: "Raleway";
-   font-style: normal;
-   font-weight: bold;
-   font-size: 60px;
-   letter-spacing: 0.01em;
-   background: var(--Heading-Text-Gradient);
-   -webkit-background-clip: text;
-   -webkit-text-fill-color: transparent;
-   background-clip: text;
-   margin-bottom: 30px;
-   text-align: center;
-}
-
-.ShipmentCards {
-   display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-   gap: 20px;
-}
-
-.ShipmentCard {
-   background-color: white;
-   border: 2px solid var(--Primary-Blue);
-   border-radius: 10px;
-   padding: 20px;
-   text-decoration: none;
-   color: var(--Primary-Blue);
-   transition: all 300ms ease;
-   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.ShipmentCard:hover {
-   transform: translateY(-5px);
-   box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.15);
-}
-
-.ShipmentCard.delayed {
-   border-color: var(--Accent-Orange);
-}
-
-.ShipmentCard.damaged {
-   border-color: var(--Accent-Orange);
-}
-
-.ShipmentCardHeader {
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-   margin-bottom: 15px;
-   padding-bottom: 15px;
-   border-bottom: 1px solid rgba(30, 58, 138, 0.2);
-}
-
-.ShipmentId {
-   font-family: "Product Sans", Verdana, Geneva, Tahoma, sans-serif;
-   font-size: 20px;
-   font-weight: 700;
-}
-
-.ShipmentStatus {
-   padding: 6px 12px;
-   border-radius: 6px;
-   font-family: "Product Sans", Verdana, Geneva, Tahoma, sans-serif;
-   font-size: 12px;
-   font-weight: 700;
-   text-transform: uppercase;
-}
-
-.ShipmentStatus.on_time {
-   background-color: #27ae60;
-   color: white;
-}
-
-.ShipmentStatus.delayed {
-   background-color: #f39c12;
-   color: white;
-}
-
-.ShipmentStatus.damaged {
-   background-color: #e74c3c;
-   color: white;
-}
-
-.ShipmentCardBody p {
-   font-family: "Product Sans", Verdana, Geneva, Tahoma, sans-serif;
-   font-size: 14px;
-   margin: 8px 0;
-   line-height: 1.5;
-}
-
-.ShipmentCardFooter {
-   margin-top: 15px;
-   padding-top: 15px;
-   border-top: 1px solid rgba(30, 58, 138, 0.2);
-   text-align: right;
-   font-family: "Product Sans", Verdana, Geneva, Tahoma, sans-serif;
-   font-size: 14px;
-   font-weight: 700;
-   color: var(--Primary-Blue);
-}
-
-@media (max-width: 1024px) {
-   .SectionHeading {
-      font-size: 48px;
-   }
-}
-
-@media (max-width: 768px) {
-   .MapTabs {
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-   }
-   
-   .TabButton {
-      padding: 10px 16px;
-      font-size: 14px;
-   }
-   
-   .MapContent {
-      max-width: 100%;
-   }
-   
-   .ShipmentsList {
-      max-width: 100%;
-   }
-   
-   .SectionHeading {
-      font-size: 36px;
-   }
-   
-   .ShipmentCards {
-      grid-template-columns: 1fr;
-   }
-}
-
-@media (max-width: 480px) {
-   .MapTabs {
-      gap: 8px;
-   }
-   
-   .TabButton {
-      padding: 8px 12px;
-      font-size: 12px;
-   }
-   
-   .SectionHeading {
-      font-size: 28px;
-   }
-   
-   .ShipmentCard {
-      padding: 15px;
-   }
-   
-   .ShipmentId {
-      font-size: 18px;
-   }
-   
-   .ShipmentStatus {
-      font-size: 11px;
-      padding: 4px 8px;
-   }
-}
-
-@media (max-width: 360px) {
-   .SectionHeading {
-      font-size: 24px;
-   }
-   
-   .TabButton {
-      padding: 6px 10px;
-      font-size: 11px;
    }
 }
 </style>

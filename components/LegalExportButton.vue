@@ -142,7 +142,7 @@ function exportToPDF() {
 
 <style scoped>
 .LegalExportButton {
-   display: flex;
+   display: flex !important;
    flex-direction: row;
    justify-content: center;
    align-items: center;
@@ -160,6 +160,8 @@ function exportToPDF() {
    flex: none;
    order: 2;
    flex-grow: 0;
+   position: relative;
+   z-index: 10;
 }
 
 .LegalExportButton:hover {

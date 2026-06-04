@@ -98,8 +98,8 @@ onMounted(() => {
                </button>
             </div>
 
-            <div v-if="shipmentStore.currentUserRole === 'Admin'" class="Actions">
-               <LegalExportButton :shipment="shipment" />
+            <div class="Actions">
+               <LegalExportButton v-if="shipment" :shipment="shipment" />
             </div>
          </div>
          <div v-else class="NotFound">
@@ -112,17 +112,17 @@ onMounted(() => {
 
 <style scoped>
 .ShipmentDetail {
-   min-height: 100vh;
+   min-height: 100%;
 }
 
 .Section {
    position: relative;
-   height: 100vh;
+   min-height: 100vh;
    max-height: none;
    overflow: visible;
    padding-inline: var(--Vertical-Squeeze);
    padding-top: calc(var(--Header-Size) + 40px);
-   padding-bottom: 40px;
+   padding-bottom: 200px;
 }
 
 .DetailContainer {
@@ -241,8 +241,9 @@ onMounted(() => {
 
 .Actions {
    margin-top: 30px;
-   display: flex;
+   display: flex !important;
    justify-content: flex-end;
+   gap: 15px;
 }
 
 .NotFound {

@@ -1,0 +1,47 @@
+/* Leaflet Map Styles */
+#track-map {
+   width: 100% !important;
+   height: 400px !important;
+   min-height: 400px !important;
+   display: block !important;
+   position: relative !important;
+   z-index: 999 !important;
+}
+
+#track-map .leaflet-container {
+   width: 100% !important;
+   height: 100% !important;
+   display: block !important;
+   position: absolute !important;
+   top: 0 !important;
+   left: 0 !important;
+   z-index: 1 !important;
+}
+
+#track-map .leaflet-tile-pane {
+   z-index: 2 !important;
+}
+
+#track-map .leaflet-overlay-pane {
+   z-index: 3 !important;
+}
+
+#track-map .leaflet-marker-pane {
+   z-index: 4 !important;
+}
+
+#track-map .leaflet-popup-pane {
+   z-index: 5 !important;
+}
+
+.leaflet-pane {
+   z-index: 1 !important;
+}
+
+.leaflet-marker-pane {
+   z-index: 2 !important;
+}
+
+.leaflet-popup-pane {
+   z-index: 3 !important;
+}

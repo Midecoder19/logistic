@@ -68,9 +68,10 @@ import Instagram from "@/assets/svg/instagram.svg";
    grid-template-columns: 25% 65%;
    column-gap: 10%;
    place-items: center;
-   height: 430px;
+   min-height: auto;
+   padding: 30px var(--Vertical-Squeeze);
    background: #11567d29;
-   padding-inline: var(--Vertical-Squeeze);
+   margin-top: 50px;
 }
 .Logo-Container img {
    height: 66px;
@@ -116,15 +117,14 @@ import Instagram from "@/assets/svg/instagram.svg";
 }
 
 .Copyright {
-   position: absolute;
-   bottom: 0;
+   position: relative;
    font-family: "Product Sans";
    font-style: normal;
    font-weight: 400;
-   font-size: 19.0317px;
+   font-size: 14px;
    line-height: 23px;
    text-align: center;
-   margin-bottom: 40px;
+   margin-top: 15px;
    color: #11567d;
 }
 @media (max-width: 1024px) {
@@ -144,7 +144,8 @@ import Instagram from "@/assets/svg/instagram.svg";
       justify-content: center;
       align-items: center;
       flex-direction: column;
-      height: 540px;
+      min-height: auto;
+      padding: 15px 20px;
    }
    .Logo-Container {
       display: flex;

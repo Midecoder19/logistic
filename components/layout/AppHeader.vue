@@ -68,9 +68,9 @@ const links = reactive<Array<{ to: Page; text: string }>>([
                >
                   {{ link.text }}
                </router-link>
-               <button type="button" class="Navlink Contact-Us">
+               <router-link to="/contact" class="Navlink Contact-Us">
                   Contact Us
-               </button>
+               </router-link>
                <button type="button" class="Item-Tracker-Button" @click="router.push('/')">
                   Track An Item
                </button>
@@ -113,7 +113,7 @@ const links = reactive<Array<{ to: Page; text: string }>>([
                   >
                      Contact Me
                   </button>
-                  <button :key="5" :data-index="4" class="Item-Tracker-Button" @click="router.push('/')">
+                  <button :key="5" :data-index="4" class="Item-Tracker-Button" @click="router.push('/track')">
                      Track an Item
                   </button>
                   <div class="Sidebar-Controls" :key="6" :data-index="5">
